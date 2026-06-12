@@ -4,7 +4,7 @@ import { getDefaultWalletId, setDefaultWalletId } from "@/hooks/useCache";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { User, Smartphone, Info, Wallet, FolderTree, ChevronRight, Star } from "lucide-react";
+import { User, Smartphone, Info, Wallet, FolderTree, ChevronRight, Star, MessageSquare, MapPin } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -12,8 +12,10 @@ import { useToast } from "@/hooks/use-toast";
 import WalletManager from "./WalletManager";
 import CategoryManager from "./CategoryManager";
 import WalletGroupManager from "./WalletGroupManager";
+import SmsFeedPanel from "./SmsFeedPanel";
+import LocationPanel from "./LocationPanel";
 
-type SettingsSection = "wallets" | "categories" | "wallet-groups" | null;
+type SettingsSection = "wallets" | "categories" | "wallet-groups" | "sms" | "location" | null;
 
 export default function SettingsPanel() {
   const { users, selectedUser, setSelectedUser, selectedWallet, wallets, setSelectedWallet } = useApp();
@@ -147,6 +149,52 @@ export default function SettingsPanel() {
           <CollapsibleContent>
             <CardContent className="pt-0">
               <CategoryManager />
+            </CardContent>
+          </CollapsibleContent>
+        </Card>
+      </Collapsible>
+
+      {/* SMS Tracker Section */}
+      <Collapsible open={openSection === "sms"} onOpenChange={() => toggleSection("sms")}>
+        <Card className="shadow-card">
+          <CollapsibleTrigger className="w-full">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base flex items-center gap-2 justify-between">
+                <div className="flex items-center gap-2">
+                  <MessageSquare className="h-4 w-4 text-primary" />
+                  SMS
+                </div>
+                <ChevronRight className={cn("h-4 w-4 transition-transform", openSection === "sms" && "rotate-90")} />
+              </CardTitle>
+              <CardDescription className="text-left">Track transactions from incoming financial SMS alerts</CardDescription>
+            </CardHeader>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <CardContent className="pt-0">
+              <SmsFeedPanel />
+            </CardContent>
+          </CollapsibleContent>
+        </Card>
+      </Collapsible>
+
+      {/* Location Tracker Section */}
+      <Collapsible open={openSection === "location"} onOpenChange={() => toggleSection("location")}>
+        <Card className="shadow-card">
+          <CollapsibleTrigger className="w-full">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base flex items-center gap-2 justify-between">
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-primary" />
+                  Location
+                </div>
+                <ChevronRight className={cn("h-4 w-4 transition-transform", openSection === "location" && "rotate-90")} />
+              </CardTitle>
+              <CardDescription className="text-left">Tag locations during transactions and pin location logs</CardDescription>
+            </CardHeader>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <CardContent className="pt-0">
+              <LocationPanel />
             </CardContent>
           </CollapsibleContent>
         </Card>

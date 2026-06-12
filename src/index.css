@@ -256,3 +256,46 @@
     padding-top: env(safe-area-inset-top);
   }
 }
+
+/* ============================================
+   Capacitor WebView — Safe Area & Device Fixes
+   ============================================ */
+
+/* Define safe-area CSS custom properties for reuse */
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+/* Apply safe-area padding to the body so WebView content
+   doesn't clip behind Android notches or nav bars */
+body {
+  padding-top: var(--sat);
+  padding-bottom: var(--sab);
+  padding-left: var(--sal);
+  padding-right: var(--sar);
+}
+
+/* Prevent overscroll bounce in Android WebView */
+html,
+body {
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent text selection in native-like UI elements */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Smooth native-like touch feedback */
+.touch-feedback {
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+.touch-feedback:active {
+  transform: scale(0.97);
+  opacity: 0.8;
+}

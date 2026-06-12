@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ledger Lustre</string>
+    <string name="title_activity_main">Ledger Lustre</string>
+    <string name="package_name">com.ledgerlustre.app</string>
+    <string name="custom_url_scheme">com.ledgerlustre.app</string>
+</resources>

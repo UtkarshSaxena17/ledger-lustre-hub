@@ -6,6 +6,7 @@ import TransactionDialog from "@/components/TransactionDialog";
 import BottomNav from "@/components/BottomNav";
 import SettingsPanel from "@/components/SettingsPanel";
 import { useApp } from "@/hooks/useApp";
+import { initBackButtonHandler } from "@/services/NativeBackButtonService";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -27,19 +28,24 @@ export default function Dashboard() {
   const [refreshTrigger, setRefreshTrigger] = useState(0);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
 
-  // Handle back button for exit confirmation
+  // Initialize Capacitor hardware back-button handler
+  useEffect(() => {
+    const cleanup = initBackButtonHandler({
+      onExitRequest: () => setShowExitConfirm(true),
+    });
+    return cleanup;
+  }, []);
+
+  // Fallback: web popstate handler for non-Capacitor environments
   useEffect(() => {
     const handlePopState = (e: PopStateEvent) => {
-      // Only show exit confirm if no dialog is open
       if (!showTransactionDialog) {
         e.preventDefault();
         setShowExitConfirm(true);
-        // Push state back to prevent navigation
         window.history.pushState(null, "", window.location.href);
       }
     };
 
-    // Push initial state
     window.history.pushState(null, "", window.location.href);
     window.addEventListener("popstate", handlePopState);
 
@@ -64,7 +70,6 @@ export default function Dashboard() {
   }, [refreshWallets]);
 
   const handleExitApp = () => {
-    // Close the PWA or navigate away
     window.history.go(-(window.history.length - 1));
     window.close();
   };
@@ -126,3 +131,4 @@ export default function Dashboard() {
     </div>
   );
 }
+
